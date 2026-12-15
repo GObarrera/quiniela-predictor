@@ -1,6 +1,6 @@
 # Reporte Científico — Quiniela Nocturna Provincia
 
-Generado 2026-12-14 14:58:34 · 8480 sorteos analizados (2025-07-21 a 2026-12-12)
+Generado 2026-12-15 19:53:33 · 8500 sorteos analizados (2025-07-21 a 2026-12-14)
 
 **Restricción científica**: ninguna sección de este reporte afirma haber descubierto el mecanismo real del sorteo. Se distingue explícitamente entre correlación, coincidencia estadística, inferencia probabilística y evidencia reproducible.
 
@@ -8,14 +8,14 @@ Generado 2026-12-14 14:58:34 · 8480 sorteos analizados (2025-07-21 a 2026-12-12
 
 ### 1. ¿Los resultados parecen realmente aleatorios?
 - No se rechaza H0 de aleatoriedad de forma consolidada (método de Fisher).
-- Método de Fisher combinando 4 tests independientes: estadístico=8.9543, p-valor combinado=0.3462.
+- Método de Fisher combinando 4 tests independientes: estadístico=6.3865, p-valor combinado=0.6040.
 
 ### 2. ¿Existe evidencia estadística de patrones?
-- Chi-cuadrado (uniformidad): NO se rechaza H0 (estadístico=86.0613, p=0.8199). 99 grados de libertad.
-- Kolmogorov-Smirnov (uniformidad): NO se rechaza H0 (estadístico=0.0143, p=0.0613). Aproximación continua sobre datos discretos (orientativa).
-- Anderson-Darling (uniformidad): NO se rechaza H0 (estadístico=1.2695, sin p-valor exacto (valor crítico tabulado)). Comparado contra valor crítico tabulado 2.492 (D'Agostino & Stephens 1986).
-- Wald-Wolfowitz (rachas): NO se rechaza H0 (estadístico=-0.5722, p=0.5672). 4213 rachas observadas sobre 8480 valores (esperadas ~4239.3).
-- Test de independencia (X_t vs X_t-1): NO se rechaza H0 (estadístico=83.6232, p=0.3989). Tabla 10x10, 81 gl, frecuencia esperada mínima 78.5 (válida).
+- Chi-cuadrado (uniformidad): NO se rechaza H0 (estadístico=86.4471, p=0.8119). 99 grados de libertad.
+- Kolmogorov-Smirnov (uniformidad): NO se rechaza H0 (estadístico=0.0139, p=0.0748). Aproximación continua sobre datos discretos (orientativa).
+- Anderson-Darling (uniformidad): NO se rechaza H0 (estadístico=1.2500, sin p-valor exacto (valor crítico tabulado)). Comparado contra valor crítico tabulado 2.492 (D'Agostino & Stephens 1986).
+- Wald-Wolfowitz (rachas): NO se rechaza H0 (estadístico=-0.3538, p=0.7235). 4233 rachas observadas sobre 8500 valores (esperadas ~4249.3).
+- Test de independencia (X_t vs X_t-1): NO se rechaza H0 (estadístico=62.7750, p=0.9335). Tabla 10x10, 81 gl, frecuencia esperada mínima 78.7 (válida).
 - Tras corrección por comparaciones múltiples (Benjamini-Hochberg): 0 de 5 tests siguen siendo significativos (detalle en el anexo). Con varios tests corridos a la vez, encontrar 1 test con p<0.05 por puro azar no es inusual; por eso se exige más de 1 test significativo TRAS la corrección antes de hablar de 'patrón'.
 
 ### 3. ¿Existe evidencia de un generador reproducible?
@@ -28,28 +28,28 @@ No se simulan generadores específicos (Linear Congruential Generator, Mersenne 
 
 ### 5. ¿Existe algún modelo que supere significativamente al azar?
 - Modelos de ML: OMITIDOS. Solo 0 test(s) siguen siendo significativos tras corregir por comparaciones múltiples (se requiere más de 1). No corresponde entrenar modelos de ML: hacerlo forzaría una señal que los datos no muestran de forma robusta. Esta sección se documenta como OMITIDA de forma explícita, en vez de mostrar un resultado forzado.
-- Backtesting walk-forward + bootstrap (100,000 remuestreos sobre 8450 sorteos evaluados): tasa de acierto del ranking heurístico top-8 = 0.0815, vs control aleatorio simulado = 0.0783 (valor teórico de azar puro = 0.0800).
-- Diferencia heurístico-azar: 0.0032, IC 95% bootstrap [-0.0050, 0.0112] — diferencia NO significativa (el intervalo incluye el cero).
+- Backtesting walk-forward + bootstrap (100,000 remuestreos sobre 8470 sorteos evaluados): tasa de acierto del ranking heurístico top-8 = 0.0813, vs control aleatorio simulado = 0.0740 (valor teórico de azar puro = 0.0800).
+- Diferencia heurístico-azar: 0.0073, IC 95% bootstrap [-0.0007, 0.0153] — diferencia NO significativa (el intervalo incluye el cero).
 
 ## Conclusión
-El método de Fisher combinado (sin corregir) dio p=0.3462, y 0 de 5 tests individuales muestran p<0.05 sin corregir; tras corregir por comparaciones múltiples (Benjamini-Hochberg), solo 0 sigue siendo significativo. Encontrar 1-2 tests marginalmente significativos de 5 corridos es exactamente lo esperable por puro azar (con 5 tests al 5%, ~23% de probabilidad de al menos un falso positivo), y no sobrevive a la corrección adecuada. El backtesting + bootstrap tampoco encuentra una ventaja predictiva significativa. En conjunto, los datos son compatibles con un proceso aleatorio. Ningún ranking, heurística o modelo evaluado en este reporte demostró una ventaja significativa sobre el azar puro. Los números 'calientes', 'fríos' o de 'predicción' que se muestran en el dashboard diario deben tomarse como curiosidad estadística descriptiva, sin valor predictivo real.
+El método de Fisher combinado (sin corregir) dio p=0.6040, y 0 de 5 tests individuales muestran p<0.05 sin corregir; tras corregir por comparaciones múltiples (Benjamini-Hochberg), solo 0 sigue siendo significativo. Encontrar 1-2 tests marginalmente significativos de 5 corridos es exactamente lo esperable por puro azar (con 5 tests al 5%, ~23% de probabilidad de al menos un falso positivo), y no sobrevive a la corrección adecuada. El backtesting + bootstrap tampoco encuentra una ventaja predictiva significativa. En conjunto, los datos son compatibles con un proceso aleatorio. Ningún ranking, heurística o modelo evaluado en este reporte demostró una ventaja significativa sobre el azar puro. Los números 'calientes', 'fríos' o de 'predicción' que se muestran en el dashboard diario deben tomarse como curiosidad estadística descriptiva, sin valor predictivo real.
 
 ## Anexo A: detalle de todos los tests de aleatoriedad (Fase 3)
-- Chi-cuadrado (uniformidad): NO se rechaza H0 (estadístico=86.0613, p=0.8199). 99 grados de libertad.
-- Kolmogorov-Smirnov (uniformidad): NO se rechaza H0 (estadístico=0.0143, p=0.0613). Aproximación continua sobre datos discretos (orientativa).
-- Anderson-Darling (uniformidad): NO se rechaza H0 (estadístico=1.2695, sin p-valor exacto (valor crítico tabulado)). Comparado contra valor crítico tabulado 2.492 (D'Agostino & Stephens 1986).
-- Wald-Wolfowitz (rachas): NO se rechaza H0 (estadístico=-0.5722, p=0.5672). 4213 rachas observadas sobre 8480 valores (esperadas ~4239.3).
-- Test de independencia (X_t vs X_t-1): NO se rechaza H0 (estadístico=83.6232, p=0.3989). Tabla 10x10, 81 gl, frecuencia esperada mínima 78.5 (válida).
+- Chi-cuadrado (uniformidad): NO se rechaza H0 (estadístico=86.4471, p=0.8119). 99 grados de libertad.
+- Kolmogorov-Smirnov (uniformidad): NO se rechaza H0 (estadístico=0.0139, p=0.0748). Aproximación continua sobre datos discretos (orientativa).
+- Anderson-Darling (uniformidad): NO se rechaza H0 (estadístico=1.2500, sin p-valor exacto (valor crítico tabulado)). Comparado contra valor crítico tabulado 2.492 (D'Agostino & Stephens 1986).
+- Wald-Wolfowitz (rachas): NO se rechaza H0 (estadístico=-0.3538, p=0.7235). 4233 rachas observadas sobre 8500 valores (esperadas ~4249.3).
+- Test de independencia (X_t vs X_t-1): NO se rechaza H0 (estadístico=62.7750, p=0.9335). Tabla 10x10, 81 gl, frecuencia esperada mínima 78.7 (válida).
 
 ## Anexo B: corrección de comparaciones múltiples (Benjamini-Hochberg)
-- Kolmogorov-Smirnov (uniformidad): p=0.0613, umbral BH=0.0125, significativo tras corrección: no.
-- Test de independencia (X_t vs X_t-1): p=0.3989, umbral BH=0.0250, significativo tras corrección: no.
-- Wald-Wolfowitz (rachas): p=0.5672, umbral BH=0.0375, significativo tras corrección: no.
-- Chi-cuadrado (uniformidad): p=0.8199, umbral BH=0.0500, significativo tras corrección: no.
+- Kolmogorov-Smirnov (uniformidad): p=0.0748, umbral BH=0.0125, significativo tras corrección: no.
+- Wald-Wolfowitz (rachas): p=0.7235, umbral BH=0.0250, significativo tras corrección: no.
+- Chi-cuadrado (uniformidad): p=0.8119, umbral BH=0.0375, significativo tras corrección: no.
+- Test de independencia (X_t vs X_t-1): p=0.9335, umbral BH=0.0500, significativo tras corrección: no.
 
 ## Anexo C: estadística descriptiva adicional (Fase 2)
-- Pares/impares: {'par': 0.4903, 'impar': 0.5097}
-- Altos/bajos: {'bajo': 0.4982, 'alto': 0.5018}
+- Pares/impares: {'par': 0.4901, 'impar': 0.5099}
+- Altos/bajos: {'bajo': 0.498, 'alto': 0.502}
 - Entropía de Shannon: 6.6365 bits (máxima posible 6.6439 bits, eficiencia 0.9989). Una eficiencia cercana a 1.0 indica que la distribución observada está cerca de la máxima incertidumbre posible (uniforme).
-- ADVERTENCIA (entropía condicional): Tabla conjunta de 10000 celdas con solo 8479 transiciones observadas: la mayoría de las celdas tiene 0 o 1 observaciones. La entropía condicional empírica está sesgada hacia abajo en este régimen (subestima la incertidumbre real) y NO debe interpretarse como evidencia de dependencia. Usar el test de independencia (chi-cuadrado sobre bins) para esa conclusión, no este número.
-- Distancia de la matriz de transición de Markov a independencia total: 0.4245 (0 = coincide con independencia perfecta). Esta métrica también puede estar inflada por dispersión de la tabla si la muestra es chica; ver el test de independencia (Fase 3) como criterio principal, no este número aislado.
+- ADVERTENCIA (entropía condicional): Tabla conjunta de 10000 celdas con solo 8499 transiciones observadas: la mayoría de las celdas tiene 0 o 1 observaciones. La entropía condicional empírica está sesgada hacia abajo en este régimen (subestima la incertidumbre real) y NO debe interpretarse como evidencia de dependencia. Usar el test de independencia (chi-cuadrado sobre bins) para esa conclusión, no este número.
+- Distancia de la matriz de transición de Markov a independencia total: 0.4261 (0 = coincide con independencia perfecta). Esta métrica también puede estar inflada por dispersión de la tabla si la muestra es chica; ver el test de independencia (Fase 3) como criterio principal, no este número aislado.
