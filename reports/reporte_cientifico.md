@@ -1,6 +1,6 @@
 # Reporte Científico — Quiniela Nocturna Provincia
 
-Generado 2026-12-20 05:45:22 · 8600 sorteos analizados (2025-07-21 a 2026-12-19)
+Generado 2026-12-21 06:31:56 · 8600 sorteos analizados (2025-07-21 a 2026-12-19)
 
 **Restricción científica**: ninguna sección de este reporte afirma haber descubierto el mecanismo real del sorteo. Se distingue explícitamente entre correlación, coincidencia estadística, inferencia probabilística y evidencia reproducible.
 
